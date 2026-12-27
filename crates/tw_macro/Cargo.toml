@@ -1,0 +1,17 @@
+[package]
+name = "tw_macro"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Lists of Tailwind classes, checked and joined at compile time against the responsive bands a program declares."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+dioxus-core.workspace = true
+domain_driven_design_core.workspace = true

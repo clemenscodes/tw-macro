@@ -1,33 +1,58 @@
-# tw-macro
+# tw_macro
 
-Compile-time typed Tailwind class lists with a declared, keyed responsive band
-vocabulary.
-
-A consumer declares its responsive bands once with `define_styling!`, then each
-component writes one keyed class list per band it uses; `classes!` joins them
-into a single compile-time `const CLASS`. Band typos, misplaced prefixes, and
-string interpolation of the assembled class are all compile errors. The crate is
-pure Rust and native-testable.
+Lists of Tailwind classes for the components of dioxus, checked and joined at compile time. A program
+declares its responsive bands once with `define_styling!`, each component writes its classes under
+the key of a band, and `classes!` joins them into one constant. What the crate does and why is in
+[`crates/tw_macro`](crates/tw_macro/README.md) and its book.
 
 ## Usage
 
-Add it as a git dependency, pinned to a tag:
+Link it from git, pinned to a tag:
 
 ```toml
 [dependencies]
-tw-macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.3.0" }
+tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.4.0" }
 ```
 
-### The `dioxus` feature
+The program has to use the version of dioxus that `Cargo.toml` of this repository pins.
 
-Enable the optional `dioxus` feature to get `ClassList`'s
-`IntoAttributeValue` impl, so a `ClassList` can be handed directly to a
-`class:` attribute on one of our own elements. There is no bridge for a
-third-party component's `String` `class` prop: wrap the library element in one
-of our own components and style a real element with `classes!` `CLASS` instead.
-
-```toml
-tw-macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.3.0", features = ["dioxus"] }
+```rust
+tw_macro::define_styling! { bands: [mobile, tablet, laptop, desktop] }
 ```
 
-Without the feature, the crate is a pure, framework-agnostic engine.
+A component is a directory with a module `style`:
+
+```rust
+use tw_macro::tw;
+
+classes! {
+    base: tw!["relative", "after:absolute"],
+    laptop: tw!["laptop:grid"],
+}
+```
+
+Its `mod.rs` takes the constant as the class of its element:
+
+```rust
+mod style;
+
+use dioxus::prelude::*;
+use style::CLASS;
+
+tw_macro::assert_component!(HelpTopRow);
+
+#[component]
+pub fn HelpTopRow() -> Element {
+    rsx! { div { class: CLASS } }
+}
+```
+
+## Working
+
+Everything runs in the dev shell, and one command is the gate:
+
+```
+nix develop --command moon ci --downstream deep --include-relations
+```
+
+`CLAUDE.md` and the files directly in `docs` bind everyone who changes the repository.
