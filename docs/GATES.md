@@ -183,6 +183,7 @@ depend on `domain_driven_design_infrastructure_repository_memory`.
 | `ubiquitous-language` | a book `docs/UBIQUITOUS_LANGUAGE.md` that differs from what `gates book` prints from the `vocabulary.toml` |
 | `participle` | a term whose head, its last word, is a participle; a noun of a product that ends in -ing or -ed, such as `Posting`, joins `nouns` in `gates.toml` |
 | `unused-term` | a term no package name and no identifier of production code spells |
+| `embedding` | a file outside `src` that a source embeds with `include_str!` or its like and that the `nix/default.nix` of the crate names neither in `compilationPaths` nor, where only a test embeds it, in `testPaths`; Cargo finds such a file and the build of Nix does not |
 | `sibling` | sibling directories, crates or modules whose names begin with the same word, but for the families directly under `crates` |
 | `verb` | a function named for a thing whose body is no getter |
 | `word` | in every file of the tree but the foreign schemas in `.taplo`, a text or a name that contains a word that is wrong in every technical text, and in Rust, Nix and shell a name, the names of tests included, that contains a word `docs/STYLE.md` refuses |
