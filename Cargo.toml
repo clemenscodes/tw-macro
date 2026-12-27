@@ -2,7 +2,6 @@
 resolver = "3"
 members = [
   "crates/tw_macro",
-  "gates",
 ]
 
 [workspace.package]
@@ -20,7 +19,6 @@ unsafe_code = "forbid"
 name = "tw_macro"
 
 [workspace.dependencies]
-rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
 dioxus-core = "=0.7.10"
 
