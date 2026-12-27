@@ -1,5 +1,4 @@
 nouns = ["styling"]
 
 [languages]
-dioxus-core = ["AttributeValue", "IntoAttributeValue", "Text", "dioxus_core", "into_value"]
-rust = ["expr", "ident", "macro_export", "macro_rules", "module_path", "stringify", "ty"]
+rust = ["expr", "ident", "ty"]
