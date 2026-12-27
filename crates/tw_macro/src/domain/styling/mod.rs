@@ -22,39 +22,40 @@ macro_rules! define_band_styling {
         macro_rules! classes {
             ($dollar($dollar key:ident : $dollar tailwind_classes:expr),* $dollar(,)?) => {
                 const _: () = {
-                    const BAND_VOCABULARY: $crate::band::vocabulary::BandVocabulary =
-                        $crate::band::vocabulary::BandVocabulary::new(&[
-                            $($crate::band::Band::new(::core::stringify!($band))),*
-                        ]);
+                    const BAND_VOCABULARY: $crate::band::vocabulary::BandVocabulary = $crate::band::vocabulary::BandVocabulary::new(&[
+                        $($crate::band::Band::new(::core::stringify!($band))),*
+                    ]);
                     $dollar({
-                        const BAND: $crate::band::Band =
-                            $crate::band::Band::new(::core::stringify!($dollar key));
-                        const BAND_ENTRY: $crate::band::entry::BandEntry =
-                            $crate::band::entry::BandEntry::new(BAND, $dollar tailwind_classes);
+                        const BAND: $crate::band::Band = $crate::band::Band::new(
+                            ::core::stringify!($dollar key),
+                        );
+                        const BAND_ENTRY: $crate::band::entry::BandEntry = $crate::band::entry::BandEntry::new(
+                            BAND,
+                            $dollar tailwind_classes,
+                        );
                         $crate::unwrap_constant!(BAND_ENTRY.try_validate(&BAND_VOCABULARY))
                     })*
                 };
 
                 pub(super) const CLASS: $crate::ClassList = {
-                    const STYLE_MODULE_PATH: $crate::module_path::ModulePath =
-                        $crate::module_path::ModulePath::new(::core::module_path!());
-                    const COMPONENT_MODULE_PATH: $crate::module_path::ModulePath =
-                        $crate::unwrap_constant!(STYLE_MODULE_PATH.try_parse_component());
-                    const DIRECTORY: $crate::module_path::directory::Directory =
-                        COMPONENT_MODULE_PATH.parse_directory();
+                    const STYLE_MODULE_PATH: $crate::module_path::ModulePath = $crate::module_path::ModulePath::new(
+                        ::core::module_path!(),
+                    );
+                    const COMPONENT_MODULE_PATH: $crate::module_path::ModulePath = $crate::unwrap_constant!(
+                        STYLE_MODULE_PATH.try_parse_component()
+                    );
+                    const DIRECTORY: $crate::module_path::directory::Directory = COMPONENT_MODULE_PATH.parse_directory();
                     const IDENTITY_LENGTH: usize = DIRECTORY.length();
-                    const IDENTITY_TEXT: $crate::class_list::text::ClassText<IDENTITY_LENGTH> =
-                        DIRECTORY.compute_identity();
-                    const IDENTITY: $crate::ClassList =
-                        $crate::unwrap_constant!(IDENTITY_TEXT.try_convert_class_list());
-                    const CLASS_ASSEMBLY: $crate::class_list::assembly::ClassAssembly =
-                        $crate::class_list::assembly::ClassAssembly::new(
-                            IDENTITY,
-                            &[$dollar($dollar tailwind_classes),*],
-                        );
+                    const IDENTITY_TEXT: $crate::class_list::text::ClassText<IDENTITY_LENGTH> = DIRECTORY.compute_identity();
+                    const IDENTITY: $crate::ClassList = $crate::unwrap_constant!(
+                        IDENTITY_TEXT.try_convert_class_list()
+                    );
+                    const CLASS_ASSEMBLY: $crate::class_list::assembly::ClassAssembly = $crate::class_list::assembly::ClassAssembly::new(
+                        IDENTITY,
+                        &[$dollar($dollar tailwind_classes),*],
+                    );
                     const LENGTH: usize = CLASS_ASSEMBLY.compute_length();
-                    const CLASS_TEXT: $crate::class_list::text::ClassText<LENGTH> =
-                        CLASS_ASSEMBLY.join_text();
+                    const CLASS_TEXT: $crate::class_list::text::ClassText<LENGTH> = CLASS_ASSEMBLY.join_text();
                     $crate::unwrap_constant!(CLASS_TEXT.try_convert_class_list())
                 };
             };
@@ -67,27 +68,26 @@ macro_rules! define_band_styling {
                 $dollar($dollar variant:ident => $dollar tailwind_classes:expr),+ $dollar(,)?
             ) => {
                 pub(super) fn class(state: $dollar state) -> $crate::ClassList {
-                    const BAND_VOCABULARY: $crate::band::vocabulary::BandVocabulary =
-                        $crate::band::vocabulary::BandVocabulary::new(&[
-                            $($crate::band::Band::new(::core::stringify!($band))),*
-                        ]);
+                    const BAND_VOCABULARY: $crate::band::vocabulary::BandVocabulary = $crate::band::vocabulary::BandVocabulary::new(&[
+                        $($crate::band::Band::new(::core::stringify!($band))),*
+                    ]);
                     match state {
                         $dollar(<$dollar state>::$dollar variant => {
-                            const STATE_OVERLAY: $crate::state_overlay::StateOverlay =
-                                $crate::state_overlay::StateOverlay::new($dollar tailwind_classes);
+                            const STATE_OVERLAY: $crate::state_overlay::StateOverlay = $crate::state_overlay::StateOverlay::new(
+                                $dollar tailwind_classes,
+                            );
                             const _: () = $crate::unwrap_constant!(
                                 STATE_OVERLAY.try_validate(&BAND_VOCABULARY)
                             );
-                            const CLASS_ASSEMBLY: $crate::class_list::assembly::ClassAssembly =
-                                $crate::class_list::assembly::ClassAssembly::new(
-                                    CLASS,
-                                    &[$dollar tailwind_classes],
-                                );
+                            const CLASS_ASSEMBLY: $crate::class_list::assembly::ClassAssembly = $crate::class_list::assembly::ClassAssembly::new(
+                                CLASS,
+                                &[$dollar tailwind_classes],
+                            );
                             const LENGTH: usize = CLASS_ASSEMBLY.compute_length();
-                            const CLASS_TEXT: $crate::class_list::text::ClassText<LENGTH> =
-                                CLASS_ASSEMBLY.join_text();
-                            const CLASS_LIST: $crate::ClassList =
-                                $crate::unwrap_constant!(CLASS_TEXT.try_convert_class_list());
+                            const CLASS_TEXT: $crate::class_list::text::ClassText<LENGTH> = CLASS_ASSEMBLY.join_text();
+                            const CLASS_LIST: $crate::ClassList = $crate::unwrap_constant!(
+                                CLASS_TEXT.try_convert_class_list()
+                            );
                             CLASS_LIST
                         })+
                     }
