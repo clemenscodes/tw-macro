@@ -9,7 +9,7 @@ nix develop --command moon ci --downstream deep --include-relations
 ```
 
 The gate is this command with both flags and nothing less. Every page names it with both flags, and
-the hook `.claude/hooks/moon-ci-relation-rule.sh` stops a run without them, because without them
+the hook `gates hook` stops a run without them, because without them
 the gate passes without the tests of the crates a change reaches.
 
 The gate runs a task only where a changed file affects it. A task is affected by a file its own
@@ -38,11 +38,18 @@ crate, no member and no directory of this repository belongs to the gates:
 | `gates book` | prints the book of terms of every crate |
 | `gates coverage <crate>` | runs the tests of the crate and judges the regions they reach, with every further argument passed to cargo |
 | `gates commit <file>` | judges the message of a commit |
+| `gates hook` | judges the call of a tool an agent is about to make: it refuses a command that breaks a rule and repeats the rule of the nouns on every change of a vocabulary |
+| `gates test <program>` | runs every test of a program of tests in a process of its own, each within a bound of time |
+
+`.claude/settings.json` calls `gates hook` through `direnv exec`, so the hook binds a session that was
+not started in the dev shell as well. direnv has to be allowed in the repository once, with
+`direnv allow`.
 
 `nix flake update rust-harness-gates` takes the newest gates. A rule that is wrong is changed
 in `rust-harness-gates`, for every project at once, and never circumvented here.
 
-`gates.toml` at the root contains what only this repository needs, and the owner decides each entry:
+`gates.toml` at the root contains what only this repository needs. The owner decides each entry but
+those of `languages`, which list what a foreign crate declares and which whoever uses a name adds:
 
 ```toml
 nouns = ["posting"]
@@ -55,12 +62,19 @@ unsafe-code = ["crates/memory/infrastructure/mapping"]
 "packages/git/configuration" = ["fooBar"]
 
 [languages]
+rust = ["Vec", "push"]
+std = ["TcpListener", "bind"]
 wgpu = ["Device", "create_buffer"]
 ```
 
 `nouns` lists nouns in -ing and -ed, `texts` more words no text may contain, `admissions` the paths a
 gate does not judge, `foreign_names` for one file the exact names another program reads, although they
-contain a refused word, and `languages` the names of a foreign crate its code uses.
+contain a refused word, and `languages` the foreign names the code uses: `rust` and `std` for the
+language and its standard library, which every crate speaks, and one key for every dependency as
+`Cargo.toml` writes it, which counts for every crate that depends on it directly. The gates contain no
+such name themselves. Where `language` refuses a foreign name, it joins the list of its crate here. `gates coverage`
+reads `admissions` as well: `coverage` lists the code no test can reach, such as the code that opens a
+real device.
 
 A gate of Nix is a check of the flake, so `nix flake check` runs the same gates.
 
@@ -156,8 +170,8 @@ always admitted:
 | A crate tagged | may depend only on a crate tagged |
 |---|---|
 | `domain` | `domain` |
-| `application` | `application`, `domain` |
-| `infrastructure` | `infrastructure`, `application`, `domain` |
+| `application` | `domain` |
+| `infrastructure` | `infrastructure`, `application` |
 | `presentation` | `presentation`, `application`, `infrastructure` |
 | a product | the product itself and the technologies it composes |
 | `tw_macro` | `tw_macro` |
@@ -166,9 +180,9 @@ always admitted:
 A technology never admits the tag of a product. The dependencies of the scopes
 `development` and `build` count as well, so a test of the domain names no adapter.
 
-A linked crate, such as those of domain driven design, is no project of moon. The gates `layer` and
-`adapter` read its layer from its name, so a crate that is neither an adapter nor a program cannot
-depend on `domain_driven_design_infrastructure_repository_memory`.
+A linked crate, such as `domain_driven_design_application`, is no project of moon. The gates `layer`
+and `adapter` read its layer from its name, so a linked core and a linked adapter are refused like
+those of this repository.
 
 ## What each gate refuses
 
@@ -190,8 +204,9 @@ depend on `domain_driven_design_infrastructure_repository_memory`.
 | `error` | a type named `Error`, `use crate::Error`, a text field such as `reason` in an error, an opaque `Box<dyn Error>`, a text made from an error and stored |
 | `signature` | an `as` cast outside `From` or `TryFrom`, a function that returns a `Result` and is not named `try_`, a numeric literal with a suffix or underscores, lower-case hexadecimal |
 | `interface` | a glob import, a `pub use` past its own child, a `pub use` of another crate's item, a second publication of what a child published |
-| `test` | a source that starts a program or names a library behind infrastructure in a crate that is not end-to-end, a test attribute anywhere but in front of the module `tests` at the bottom, a file under `tests` outside `tests/assets` and the suites a profile of `.config/nextest.toml` selects by `binary(~<suite>)`, a decision inside a `src/main.rs`, a module that reaches the `tests` of the crate root, the feature `fixture` enabled outside `[dev-dependencies]` |
-| `layer` | a type whose `type Layer` is not the layer its path gives, a tag of moon that is not that layer, and a production dependency that points outward |
+| `model` | a struct named `..Model` that derives `Props`, which a caller fills past its view; the view derives `Props`, and the component makes its model from it |
+| `test` | a source that starts a program or names a library behind infrastructure in a crate that is not end-to-end, a test attribute anywhere but in front of the module `tests` at the bottom, a file under `tests` outside `tests/assets` and the suites a profile of `.config/nextest.toml` selects by `binary(~<suite>)`, a decision inside the entry of a program, its `src/main.rs` or the `src/lib.rs` of a `cdylib`, a module that reaches the `tests` of the crate root, the feature `fixture` enabled outside `[dev-dependencies]` |
+| `layer` | a type whose `type Layer` is not the layer its path gives, a tag of moon that is not that layer, a production dependency that points outward, a core named by anyone but the application of its own family, a core or an application that names another crate than its core and `domain_driven_design_application`, and a core without `#![no_std]` |
 | `adapter` | a production dependency on an adapter from a crate that is neither an adapter nor a program |
 | `dependencies` | a member of the workspace that is no crate, a crate that is no member, a crate without a `moon.yml`, a `dependsOn` that does not name exactly the path dependencies of its `Cargo.toml` with their scope |
 | `crate-name` | a package name or a moon `id` that is not the path under `crates` with `/` replaced by `_` |
@@ -204,7 +219,7 @@ The tasks of a crate refuse the rest:
 | Task | What it refuses |
 |---|---|
 | `<crate>:cargo/crate` | a crate that does not build, and a test of it that fails |
-| `<crate>:cargo/coverage` | a region of production code under the `src` of the crate that no test reaches; `src/main.rs` and the test module are not judged |
+| `<crate>:cargo/coverage` | a region of production code under the `src` of the crate that no test reaches; `src/main.rs`, the `src/lib.rs` of a `cdylib` and the test module are not judged |
 | `<crate>:cargo/compilation/<target>` | for a crate whose `nix/default.nix` names the attribute `compilationTargets`, a crate that does not compile for that target |
 
 Every rule has a case that breaks it in the tests of `rust-harness-gates`, with the finding it prints.

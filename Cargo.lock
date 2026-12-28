@@ -75,9 +75,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96007ed6cbad951dfed82d83c581aabd95bc591f351f5666d454ddbe7845b324"
 
 [[package]]
-name = "domain_driven_design_core"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/ddd#41c0aa2c884363eff33aede405b8322a3dd67767"
+name = "domain_driven_design_application"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/ddd#1a4b6417288a24ff3619f5c4e35027a26b27c392"
 
 [[package]]
 name = "errno"
@@ -454,7 +454,7 @@ name = "tw_macro"
 version = "0.4.0"
 dependencies = [
  "dioxus-core",
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]

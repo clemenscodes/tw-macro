@@ -2,8 +2,8 @@ pub mod directory;
 mod error;
 
 use crate::domain::module_path::directory::Directory;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 pub use error::ModulePathError;
 
@@ -67,8 +67,8 @@ mod tests {
 
         let result = module_path.try_parse_component();
 
-        let component_path = ModulePath::new("website::header");
-        assert_eq!(result, Ok(component_path));
+        let expectation = ModulePath::new("website::header");
+        assert_eq!(result, Ok(expectation));
     }
 
     #[test]

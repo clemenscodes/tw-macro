@@ -2,8 +2,8 @@ mod error;
 
 use crate::domain::band::vocabulary::BandVocabulary;
 use crate::domain::tailwind_class::TailwindClass;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 pub use error::StateOverlayError;
 

@@ -19,7 +19,7 @@ unsafe_code = "forbid"
 name = "tw_macro"
 
 [workspace.dependencies]
-domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_application = { git = "https://github.com/clemenscodes/ddd" }
 dioxus-core = "=0.7.10"
 
 [profile.release]

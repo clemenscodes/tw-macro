@@ -1,6 +1,6 @@
 use core::error::Error;
 use core::fmt;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum StateOverlayError {
