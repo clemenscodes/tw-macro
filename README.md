@@ -11,7 +11,7 @@ Link it from git, pinned to a tag:
 
 ```toml
 [dependencies]
-tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.4.0" }
+tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.5.0" }
 ```
 
 The program has to use the version of dioxus that `Cargo.toml` of this repository pins.
